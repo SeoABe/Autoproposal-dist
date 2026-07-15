@@ -1,0 +1,5 @@
+{
+  "enabled": false,
+  "hook_point": "secure_mode_llm_roundtrip (storyline_bundle/stage9_bundle/deck_review_bundle → anonymize_text; render/stage9_apply/deck_review → restore_text)",
+  "implementation": "wired"
+}

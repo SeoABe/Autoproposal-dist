@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Agent Monitor</title>
+<style>
+  :root {
+    --bg: #0d1117; --surface: #161b22; --border: #30363d;
+    --text: #e6edf3; --muted: #8b949e; --green: #3fb950;
+    --yellow: #d29922; --red: #f85149; --blue: #58a6ff;
+    --accent: #1f6feb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Consolas', 'Menlo', monospace; font-size: 13px; padding: 16px; }
+  h1 { font-size: 16px; color: var(--blue); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .status-bar { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; font-size: 11px; color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); display: inline-block; }
+  .dot.waiting { animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+  .agents { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media(max-width:700px){ .agents { grid-template-columns: 1fr; } }
+  .agent-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+  .agent-name { font-size: 14px; font-weight: bold; color: var(--blue); margin-bottom: 8px; text-transform: uppercase; }
+  .task-list { margin-bottom: 8px; }
+  .task { color: var(--yellow); padding: 3px 0; font-size: 12px; }
+  .task::before { content: "⏳ "; }
+  .no-task { color: var(--green); font-size: 12px; }
+  .no-task::before { content: "✅ "; }
+  .log-box { background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 8px; max-height: 220px; overflow-y: auto; }
+  .log-line { padding: 2px 0; line-height: 1.5; color: var(--muted); word-break: break-all; }
+  .log-line.new { color: var(--text); animation: highlight 3s ease-out forwards; }
+  @keyframes highlight { 0%{background:#1f6feb33} 100%{background:transparent} }
+  .badge { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 10px; margin-left: 6px; }
+  .badge.idle { background: #21262d; color: var(--muted); }
+  .badge.running { background: #1f6feb33; color: var(--blue); }
+  .badge.done { background: #238636; color: #fff; }
+  #notify-btn { background: var(--accent); color: #fff; border: none; border-radius: 6px; padding: 5px 12px; cursor: pointer; font-size: 12px; }
+  #notify-btn:disabled { opacity: .5; cursor: default; }
+  .interval-info { color: var(--muted); font-size: 11px; }
+</style>
+</head>
+<body>
+<h1>
+  <span class="dot waiting" id="dot"></span>
+  Agent Monitor
+  <span class="badge idle" id="overall-badge">대기중</span>
+</h1>
+<div class="status-bar">
+  <span id="last-check">마지막 확인: —</span>
+  <span class="interval-info">• 5초 폴링</span>
+  <button id="notify-btn" onclick="requestNotify()">🔔 알림 허용</button>
+</div>
+<div class="agents" id="agents-container">
+  <div style="color:var(--muted);padding:20px">로딩 중...</div>
+</div>
+
+<script>
+const POLL_MS = 5000;
+let prevState = {};
+let notifyEnabled = false;
+
+async function requestNotify() {
+  if (!('Notification' in window)) { alert('이 브라우저는 알림을 지원하지 않습니다.'); return; }
+  const perm = await Notification.requestPermission();
+  if (perm === 'granted') {
+    notifyEnabled = true;
+    document.getElementById('notify-btn').textContent = '🔔 알림 ON';
+    document.getElementById('notify-btn').disabled = true;
+    new Notification('Agent Monitor', { body: '알림이 활성화되었습니다.' });
+  }
+}
+
+function notify(title, body) {
+  if (notifyEnabled && Notification.permission === 'granted') {
+    new Notification(title, { body, icon: '' });
+  }
+}
+
+function agentBadge(agent) {
+  if (agent.open_tasks.length > 0) return '<span class="badge running">작업중</span>';
+  const last = agent.last_entry || '';
+  if (last.includes('done') || last.includes('PASS')) return '<span class="badge done">완료</span>';
+  if (last.includes('idle') || last.includes('종료')) return '<span class="badge idle">idle</span>';
+  return '<span class="badge idle">idle</span>';
+}
+
+function renderAgent(name, agent, newLines) {
+  const tasks = agent.open_tasks.length
+    ? agent.open_tasks.map(t => `<div class="task">${escHtml(t)}</div>`).join('')
+    : `<div class="no-task">대기 중인 작업 없음</div>`;
+
+  const logs = agent.last_lines.map((l, i) => {
+    const isNew = newLines.has(l);
+    return `<div class="log-line${isNew ? ' new' : ''}">${escHtml(l)}</div>`;
+  }).join('');
+
+  return `
+    <div class="agent-card">
+      <div class="agent-name">${escHtml(name)} ${agentBadge(agent)}</div>
+      <div class="task-list">${tasks}</div>
+      <div class="log-box">${logs}</div>
+    </div>`;
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+async function poll() {
+  try {
+    const res = await fetch('/api/monitor');
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    const agents = data.agents || {};
+
+    document.getElementById('last-check').textContent = '마지막 확인: ' + new Date().toLocaleTimeString('ko-KR');
+
+    let hasRunning = false;
+    let html = '';
+
+    for (const [name, agent] of Object.entries(agents)) {
+      const prev = prevState[name] || { outbox_lines: 0, open_tasks: [] };
+      const newLineSet = new Set();
+
+      // detect new lines
+      if (agent.outbox_lines > prev.outbox_lines) {
+        const added = agent.last_lines.slice(-(agent.outbox_lines - prev.outbox_lines));
+        added.forEach(l => newLineSet.add(l));
+        // notify on task completion keywords
+        const addedText = added.join(' ');
+        if (/done|PASS|완료|종료/.test(addedText)) {
+          notify(`[${name}] 작업 완료`, added[added.length - 1].substring(0, 80));
+        }
+      }
+      // notify on new open task
+      if (prev.open_tasks && agent.open_tasks.length > prev.open_tasks.length) {
+        notify(`[${name}] 새 작업 할당됨`, agent.open_tasks[agent.open_tasks.length - 1].substring(0, 80));
+      }
+
+      if (agent.open_tasks.length > 0) hasRunning = true;
+      html += renderAgent(name, agent, newLineSet);
+      prevState[name] = agent;
+    }
+
+    document.getElementById('agents-container').innerHTML = html || '<div style="color:var(--muted)">에이전트 없음</div>';
+    const dot = document.getElementById('dot');
+    const badge = document.getElementById('overall-badge');
+    if (hasRunning) {
+      dot.classList.add('waiting');
+      badge.className = 'badge running'; badge.textContent = '작업중';
+    } else {
+      dot.classList.remove('waiting');
+      badge.className = 'badge idle'; badge.textContent = '대기중';
+    }
+  } catch(e) {
+    document.getElementById('last-check').textContent = '연결 오류: ' + e.message;
+  }
+}
+
+// auto-enable if already granted
+if (Notification.permission === 'granted') {
+  notifyEnabled = true;
+  document.getElementById('notify-btn').textContent = '🔔 알림 ON';
+  document.getElementById('notify-btn').disabled = true;
+}
+
+poll();
+setInterval(poll, POLL_MS);
+</script>
+</body>
+</html>

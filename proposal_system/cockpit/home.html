@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PT_DESIGN Proposal Cockpits</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --ink: #141821;
+      --muted: #667085;
+      --line: #d8dde7;
+      --blue: #1e4a8c;
+      --orange: #f37321;
+      --panel: #fff;
+      --font: Pretendard, "Malgun Gothic", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font-family: var(--font); letter-spacing: 0; }
+    main { max-width: 980px; margin: 0 auto; padding: 48px 28px; }
+    h1 { margin: 0 0 10px; font-size: 34px; line-height: 1.2; }
+    .lead { color: var(--muted); font-size: 16px; margin-bottom: 28px; }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    a.card { display: block; min-height: 260px; padding: 26px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: inherit; text-decoration: none; }
+    a.card:hover { border-color: var(--blue); box-shadow: 0 12px 34px rgba(20, 24, 33, .08); }
+    .step { display: inline-block; padding: 6px 10px; border-radius: 999px; background: #eef2f8; color: var(--blue); font-weight: 800; font-size: 13px; }
+    .stage6 .step { background: #fff0e8; color: var(--orange); }
+    h2 { font-size: 25px; margin: 20px 0 12px; }
+    p { color: var(--muted); line-height: 1.6; margin: 0; }
+    ul { margin: 18px 0 0; padding: 0; list-style: none; color: #394152; line-height: 1.8; }
+    li::before { content: "• "; color: var(--orange); font-weight: 900; }
+    .foot { margin-top: 26px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); background: #fff; font-size: 13px; }
+    @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>PT_DESIGN Proposal Cockpits</h1>
+  <div class="lead">기존 1~5단계 실무 콕핏과 6~8단계 확장 콕핏을 분리했습니다.</div>
+
+  <div class="cards">
+    <a class="card stage5" href="/stage5">
+      <span class="step">1~5단계</span>
+      <h2>원래 제안 자동화 콕핏</h2>
+      <p>나라장터 검색, 공고 선택, 분석 프롬프트 생성, 초안 PPTX 3종 생성을 내부 스냅샷에서 실행합니다.</p>
+      <ul>
+        <li>vendor/proposal_core 사용</li>
+        <li>.env 포함, 원본 프로젝트 불필요</li>
+        <li>기존 시연 UI 유지</li>
+      </ul>
+    </a>
+
+    <a class="card stage6" href="/stage6">
+      <span class="step">6~8단계</span>
+      <h2>내용·레이아웃·디자인 콕핏</h2>
+      <p>5단계 결과 이후, 내용 풍성화와 레이아웃 선택, 디자인 프롬프트화를 위한 AI 작업 번들을 만듭니다.</p>
+      <ul>
+        <li>6단계 내용 확장</li>
+        <li>7단계 레이아웃 설계</li>
+        <li>8단계 디자인화</li>
+      </ul>
+    </a>
+  </div>
+
+  <div class="foot">기본 URL은 런처입니다. 작업 목적에 따라 콕핏을 선택해서 들어가면 됩니다.</div>
+</main>
+</body>
+</html>
+

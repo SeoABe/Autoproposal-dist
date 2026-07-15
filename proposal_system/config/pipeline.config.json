@@ -1,0 +1,43 @@
+{
+  "paths": {
+    "proposal_core": "vendor/proposal_core",
+    "demo_cockpit": "vendor/demo_cockpit",
+    "pj_pt": "vendor/pj_pt",
+    "pt_design": "."
+  },
+  "defaults": {
+    "analysis_card": "vendor/proposal_core/analysis/R26BK01573755-000_분석카드.md",
+    "strategy_brief": "vendor/proposal_core/brief/R26BK01573755-000_전략브리프.md",
+    "storyline": "vendor/proposal_core/draft/public_storyline.json"
+  },
+  "stage5": {
+    "run_script": "run_all.bat",
+    "storylines": [
+      "draft/public_storyline.json",
+      "draft/private_storyline.json",
+      "draft/internal_storyline.json"
+    ]
+  },
+  "knowledge": {
+    "reference_images_root": "../pull-knowledge/디자인지식/reference_images",
+    "strategy_pattern": "vendor/proposal_core/strategy_lib/_패턴.md",
+    "strategy_profiles_dir": "vendor/proposal_core/strategy_lib",
+    "strategy_pattern_registry": {
+      "정부홍보": {
+        "pattern": "vendor/proposal_core/strategy_lib/_패턴.md",
+        "profiles_dir": "vendor/proposal_core/strategy_lib"
+      }
+    },
+    "strategy_pattern_sets": [
+      "정부홍보"
+    ],
+    "pj_pt_text_globs": [
+      "vendor/pj_pt/raw_text/*.txt"
+    ],
+    "design_guides": [
+      "knowledge/design_guides/ppt_design_guide_경제형.md",
+      "vendor/pj_pt/DESIGN_SYSTEM.md"
+    ],
+    "pull_knowledge_dir": "../pull-knowledge"
+  }
+}

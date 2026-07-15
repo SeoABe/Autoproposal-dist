@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-07-14T19:57:53",
+  "counts": {
+    "skins": 3,
+    "guides": 3,
+    "registered": 0
+  },
+  "entries": [
+    {
+      "kind": "guide",
+      "id": "DESIGN_SYSTEM",
+      "source_path": "proposal_system/vendor/pj_pt/DESIGN_SYSTEM.md",
+      "exists": true,
+      "registered": false,
+      "self_contained": null,
+      "provenance": "",
+      "note": ""
+    },
+    {
+      "kind": "guide",
+      "id": "cosmic_pebble",
+      "source_path": "_source/PT_DESIGN_extra/outputs/ppt_design_guide_우주의조약돌_ported/design_guide_ai.md",
+      "exists": true,
+      "registered": false,
+      "self_contained": null,
+      "provenance": "_source/PT_DESIGN_extra/outputs/ppt_design_guide_우주의조약돌_ported/manifest.json",
+      "note": "examples_dir 있음"
+    },
+    {
+      "kind": "guide",
+      "id": "ppt_design_guide_경제형",
+      "source_path": "proposal_system/knowledge/design_guides/ppt_design_guide_경제형.md",
+      "exists": true,
+      "registered": false,
+      "self_contained": null,
+      "provenance": "",
+      "note": ""
+    },
+    {
+      "kind": "skin",
+      "id": "lecture-dark",
+      "source_path": "skins/lecture-dark.json",
+      "exists": true,
+      "registered": false,
+      "self_contained": true,
+      "provenance": "D:/lecture 덱 룩(#0c0e13 다크, Pretendard) 토큰화",
+      "note": "손저작 deck-stage.js 덱의 색·타이포를 렌더러 어휘로 옮김. _덱-파이프라인-런북.md §4 Phase1."
+    },
+    {
+      "kind": "skin",
+      "id": "pebble",
+      "source_path": "skins/pebble.json",
+      "exists": true,
+      "registered": false,
+      "self_contained": true,
+      "provenance": "_source/pj_pt/_폰트교체본/우주의조약돌_제안_대학내일_v2_폰트교체.pptx",
+      "note": "app/skin_extract.py 결정론적 추출 + 색 역할 큐레이션(경제형.md 교차검증). Phase 1-B B3에서 infomaster 1차 병합분을 독립 스킨으로 역분리."
+    },
+    {
+      "kind": "skin",
+      "id": "sewu",
+      "source_path": "skins/sewu.json",
+      "exists": true,
+      "registered": false,
+      "self_contained": false,
+      "provenance": "https://www.sewu.ac.kr/sewu/intro/vision02.do",
+      "note": "institution_research --apply (W26) — brand_tokens.colors.primary/accent → colors.navy/orange(htmlgen._base_css 네이비/오렌지 승격 규약)"
+    }
+  ]
+}

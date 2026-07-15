@@ -1,0 +1,98 @@
+[
+  {
+    "id": "lecture_cover",
+    "role": "cover",
+    "required_fields": [],
+    "use_when": [
+      "강의 표지 — 타이틀과 대상·시간을 크게 보여줄 때"
+    ],
+    "avoid_when": [
+      "본문 슬라이드"
+    ],
+    "renderer": "cover"
+  },
+  {
+    "id": "m0_intro",
+    "role": "M0 도입/지도/원리/프레임워크/진단",
+    "required_fields": [],
+    "use_when": [
+      "도입부 — 메시지 한 줄 + 불릿 3~4개로 개념을 설명할 때"
+    ],
+    "avoid_when": [
+      "비교·대조가 핵심인 경우 (m4_asset 등 사용)"
+    ],
+    "renderer": "content"
+  },
+  {
+    "id": "m0_cards",
+    "role": "M0 프레임워크 대비",
+    "required_fields": [],
+    "use_when": [
+      "계산/판단/책임처럼 병렬 항목 2~4개를 카드로 대비할 때"
+    ],
+    "avoid_when": [
+      "항목이 1개뿐이거나 순서가 중요한 경우"
+    ],
+    "renderer": "card_grid"
+  },
+  {
+    "id": "m1_generality",
+    "role": "M1 범용성/경계",
+    "required_fields": [],
+    "use_when": [
+      "적용 범위와 경계를 정직하게 설명할 때"
+    ],
+    "avoid_when": [],
+    "renderer": "content"
+  },
+  {
+    "id": "m2_pipeline",
+    "role": "M2 수집/정규화/판단",
+    "required_fields": [],
+    "use_when": [
+      "관문 시연 화면 설명 — 라이브 데모 + 스크린샷 폴백 슬라이드"
+    ],
+    "avoid_when": [],
+    "renderer": "content"
+  },
+  {
+    "id": "m3_gen_review",
+    "role": "M3 생성/검토",
+    "required_fields": [],
+    "use_when": [
+      "생성·검토 관문 시연 슬라이드"
+    ],
+    "avoid_when": [],
+    "renderer": "content"
+  },
+  {
+    "id": "m4_asset",
+    "role": "M4 전환/자산화",
+    "required_fields": [],
+    "use_when": [
+      "3층 스택·연결고리 등 구조를 카드로 보여줄 때"
+    ],
+    "avoid_when": [],
+    "renderer": "card_grid"
+  },
+  {
+    "id": "m5_safety",
+    "role": "M5 안전장치",
+    "required_fields": [],
+    "use_when": [
+      "여러 안전장치를 그리드로 회수할 때"
+    ],
+    "avoid_when": [],
+    "renderer": "card_grid"
+  },
+  {
+    "id": "lecture_closing",
+    "role": "마무리",
+    "required_fields": [],
+    "use_when": [
+      "마지막 장 — 핵심 요약 + 다음 안내"
+    ],
+    "avoid_when": [],
+    "renderer": "closing_matrix"
+  }
+]

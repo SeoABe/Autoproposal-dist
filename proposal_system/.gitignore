@@ -1,0 +1,9 @@
+workspace/runs/
+vendor/proposal_core/.env
+vendor/proposal_core/bids.db
+vendor/proposal_core/data/
+vendor/proposal_core/__pycache__/
+vendor/proposal_core/**/__pycache__/
+*.pyc
+*.log
+

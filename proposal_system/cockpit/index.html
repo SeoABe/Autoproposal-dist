@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PT_DESIGN Proposal Cockpit</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --ink: #12161f;
+      --muted: #667085;
+      --line: #d9dde5;
+      --panel: #ffffff;
+      --blue: #1e4a8c;
+      --orange: #f37321;
+      --green: #168a45;
+      --red: #c43d32;
+      --mono: Consolas, "D2Coding", monospace;
+      --font: Pretendard, "Malgun Gothic", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); letter-spacing: 0; }
+    main { max-width: 1240px; margin: 0 auto; padding: 28px; }
+    header { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+    h1 { margin: 0; font-size: 28px; line-height: 1.2; }
+    .sub { color: var(--muted); font-size: 14px; margin-top: 8px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+    .panel h2 { font-size: 17px; margin: 0 0 14px; }
+    .wide { grid-column: 1 / -1; }
+    button { border: 0; border-radius: 6px; padding: 11px 14px; font-weight: 800; cursor: pointer; background: var(--blue); color: #fff; }
+    button.secondary { background: #252a33; }
+    button.warn { background: var(--orange); }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    input { height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; min-width: 180px; }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .status { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .tile { border: 1px solid var(--line); border-radius: 6px; padding: 12px; background: #fbfcfe; }
+    .tile b { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .ok { color: var(--green); font-weight: 800; }
+    .bad { color: var(--red); font-weight: 800; }
+    pre { margin: 0; background: #101722; color: #d7e2f2; border-radius: 8px; padding: 14px; height: 320px; overflow: auto; font: 13px/1.55 var(--mono); white-space: pre-wrap; }
+    .manifest { font: 13px/1.55 var(--mono); color: #273142; background: #fbfcfe; border: 1px solid var(--line); border-radius: 6px; padding: 12px; min-height: 110px; white-space: pre-wrap; }
+    .stagebar { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-top: 8px; }
+    .stage { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 10px; min-height: 60px; }
+    .stage strong { color: var(--blue); }
+    .stage span { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>PT_DESIGN Proposal Cockpit</h1>
+      <div class="sub">5단계 실무 실행 + 6~8단계 AI 작업 번들 생성</div>
+    </div>
+    <button id="refresh">상태 새로고침</button>
+  </header>
+
+  <section class="panel wide">
+    <h2>파이프라인</h2>
+    <div class="stagebar">
+      <div class="stage"><strong>1 수집</strong><span>나라장터/RFP</span></div>
+      <div class="stage"><strong>2 분석</strong><span>8섹션 카드</span></div>
+      <div class="stage"><strong>3 전략</strong><span>수주 패턴</span></div>
+      <div class="stage"><strong>4 생성</strong><span>스토리라인</span></div>
+      <div class="stage"><strong>5 검토</strong><span>PPTX 초안</span></div>
+      <div class="stage"><strong>6 내용</strong><span>본문 확장</span></div>
+      <div class="stage"><strong>7 레이아웃</strong><span>템플릿 선택</span></div>
+      <div class="stage"><strong>8 디자인</strong><span>이미지/도형</span></div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>상태</h2>
+      <div id="status" class="status"></div>
+    </section>
+
+    <section class="panel">
+      <h2>실행</h2>
+      <div class="row">
+        <input id="keyword" value="AI" placeholder="수집 키워드">
+        <button id="run5" class="warn">5단계 실행</button>
+        <button id="bundles" class="secondary">6~8단계 번들 생성</button>
+      </div>
+      <p class="sub">5단계는 기존 실무 본체를 호출하므로 API 키/네트워크 환경이 필요할 수 있습니다.</p>
+      <div id="manifest" class="manifest">대기 중</div>
+    </section>
+
+    <section class="panel wide">
+      <h2>로그</h2>
+      <pre id="log">대기 중</pre>
+    </section>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const log = $('log');
+const manifest = $('manifest');
+
+function append(line) {
+  if (log.textContent === '대기 중') log.textContent = '';
+  log.textContent += line + '\n';
+  log.scrollTop = log.scrollHeight;
+}
+
+async function loadStatus() {
+  const r = await fetch('/api/status');
+  const s = await r.json();
+  const ps = s.path_status || {};
+  $('status').innerHTML = Object.entries(ps).map(([k, ok]) =>
+    `<div class="tile"><b>${k}</b><span class="${ok ? 'ok' : 'bad'}">${ok ? 'OK' : 'MISSING'}</span></div>`
+  ).join('') +
+  `<div class="tile"><b>전략 프로파일</b>${s.strategy_profiles_count || 0}</div>` +
+  `<div class="tile"><b>디자인 팁</b>${s.design_tips_count || 0}</div>` +
+  `<div class="tile"><b>스토리라인</b>${(s.stage5_storylines || []).length}</div>` +
+  `<div class="tile"><b>기존 초안</b>${(s.stage5_existing_drafts || []).length}</div>`;
+}
+
+$('refresh').onclick = loadStatus;
+
+$('bundles').onclick = async () => {
+  $('bundles').disabled = true;
+  manifest.textContent = '번들 생성 중...';
+  try {
+    const r = await fetch('/api/build-bundles');
+    const j = await r.json();
+    manifest.textContent = JSON.stringify(j, null, 2);
+    append('[bundles] created');
+  } catch (e) {
+    manifest.textContent = e.message;
+  }
+  $('bundles').disabled = false;
+};
+
+$('run5').onclick = () => {
+  $('run5').disabled = true;
+  log.textContent = '';
+  const kw = $('keyword').value.trim();
+  const es = new EventSource('/api/run5?keyword=' + encodeURIComponent(kw));
+  es.addEventListener('line', e => append(JSON.parse(e.data)));
+  es.addEventListener('done', e => {
+    append('[done] ' + e.data);
+    es.close();
+    $('run5').disabled = false;
+    loadStatus();
+  });
+  es.onerror = () => {
+    append('[error] stream closed');
+    es.close();
+    $('run5').disabled = false;
+  };
+};
+
+loadStatus().catch(e => append('[status error] ' + e.message));
+</script>
+</body>
+</html>
+

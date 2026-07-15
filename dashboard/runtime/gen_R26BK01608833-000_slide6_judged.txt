@@ -1,0 +1,55 @@
+I have the judge instruction. Now I'll carry it out: evaluate the 14 candidate blocks across 5 axes, dedup, and select/refine the best ~3 genuinely divergent candidates respecting the 창작경계 rules.
+
+Clustering the candidates into recurring angles:
+1. **Funnel / stage-conversion** (발굴→모집→지정등록 전환율) — appears in nearly every axis. Strongest, most differentiated vs. current "channel list" slide.
+2. **하도급 불가 → 단일 책임 원스톱 강점 전환** — a distinct reframing of a constraint into a strength.
+3. **"거절/저항 극복" 재정의 + 소량 정예 타깃팅** — reframes the task as removing applicant resistance, distinct from funnel-mechanics.
+
+I'll refine to 3 genuinely divergent winners, keeping only card-grounded facts and flagging unverifiable실적/수치.
+
+```json
+{
+  "target_slide": 6,
+  "section": "전략",
+  "candidates": [
+    {
+      "title": "채널이 아니라 '전환 퍼널'을 판다 — 발굴→모집→지정등록 3구간 설계",
+      "message": "경쟁사는 채널별 물량을 나열하지만, 우리는 발굴·모집·지정등록의 대상 여정 3구간에 각 채널을 배치해 전환율을 관리하는 홍보를 제안합니다.",
+      "bullets": [
+        "발굴 구간: 기업인재개발기관 20·인재혁신전문기업 20·전문양성인 10건(과업 ①) 3분류별로 메시지·접점을 분리해 획일 홍보를 배제",
+        "모집 구간: 설명회·간담회를 '신청 전환' 지점으로 배치하고 유선·메일 팔로업(과업 ②)과 연계해 신청 유도",
+        "지정등록 구간: 등록 완료 대상에 채용플랫폼·헤드헌팅 연계(과업 ③) 콘텐츠를 연결해 사후 효용까지 홍보로 확장",
+        "각 구간 이탈 지점을 분기별 간담회·설문(과업 ⑥)으로 재조정하는 폐순환 구조 — '채널을 왜/어디에 쓰는가'를 명시해 과업이해도(20)·수행계획 우수성(20)에서 변별"
+      ],
+      "template_id": "funnel_3stage",
+      "fields": {},
+      "flags": ["대상 3분류별 실제 접점 채널 배분 비율은 착수 후 대상 DB 확정 필요 [확인필요]"]
+    },
+    {
+      "title": "하도급 불가는 약점이 아니라 '단일 책임 원스톱' 무기다",
+      "message": "하도급 전면 불가라는 제약을, 영상 제작·DB 발굴·설명회를 한 책임선에서 끊김 없이 잇는 통합운영의 강점으로 뒤집습니다.",
+      "bullets": [
+        "제약을 무기로: 영상·DB발굴·설명회 운영을 분절된 외주가 아닌 단일 지휘선에서 통합 — 발굴 현장 언어를 즉시 영상·기사에 반영하는 폐루프로 메시지 일관성·품질 책임 단일화",
+        "성과물·지재권 전부 KIAT 귀속 조건을 역이용 — 재가공 8건을 KIAT가 채널마다 재활용하는 모듈형 자산 라이브러리로 설계",
+        "전문 역량 보강이 필요한 축은 공동수급체(5개사 이하·최소지분 10%)로만 커버해 하도급 불허를 준수하고, 제안서 명시 인력의 안정 배치로 KIAT 승인·품질 편차 리스크를 사전 차단"
+      ],
+      "template_id": "one_responsibility_line",
+      "fields": {},
+      "flags": ["영상제작·DB발굴·설명회를 단독 커버 가능한지, 공동수급체 구성이 필요한지 자사 역량 점검 후 확정 [확인필요]"]
+    },
+    {
+      "title": "채널이 아니라 '신청 거절 극복'이 전략이다 — 소량 정예 정밀 조준",
+      "message": "이 과업의 본질은 '알리기'가 아니라 대상이 신청을 미루는 저항을 제거하는 것이며, 한정된 물량을 3유형 타깃에 정밀 조준하는 소량 정예 전략으로 접근합니다.",
+      "bullets": [
+        "본질 재정의: 과업의 핵심은 발굴·모집·신청 유도(과업 ①②) — 채널은 수단, 지표는 신청·지정등록 전환",
+        "채널을 '노출'이 아닌 거절 사유별 반박 도구로 재정의 — 영상=제도 몰이해 해소, 기획기사=신뢰 불안 해소, 설명회=대면 망설임 해소",
+        "소량 정예: 대상이 기업인재개발기관·인재혁신전문기업·전문양성인 3유형으로 좁혀진 B2B 발굴임을 근거로, 본편 4건은 3유형+제도 공통에 배분하고 재가공 8건은 유형별 채널 습관에 맞춰 재편집",
+        "메시지 정밀도로 승부 — 참신성·기대효과(과업 관리·추진능력 10) 항목에서 변별"
+      ],
+      "template_id": "reframe_targeting",
+      "fields": {},
+      "flags": []
+    }
+  ]
+}
+```

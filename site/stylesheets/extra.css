@@ -1,0 +1,464 @@
+/* ============================================================
+   Autoproposal 튜토리얼 테마 — 공유뇌 강좌(ai_lecture) 디자인 차용
+   모카 + 머스타드 팔레트 · 한글 웹폰트 · 지면형 가독성
+   원본: D:/GEMINI/ai_lecture/lectures/stylesheets/extra.css (2026-06-10)
+   차용 시 제거: lecture 고유 배경 이미지(hero·종이질감 webp) → 팔레트/타이포/컴포넌트만 이식
+   ============================================================ */
+
+/* ---------- 1. 한글 웹폰트 (자체 호스팅 → 오프라인 동작) ---------- */
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/PretendardVariable.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Noto Serif KR";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/noto-serif-kr-korean-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Serif KR";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/noto-serif-kr-korean-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Serif KR";
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/noto-serif-kr-korean-900-normal.woff2") format("woff2");
+}
+
+/* ---------- 2. 팔레트 — 라이트 모드 ---------- */
+:root {
+  --brand-mocha:   #4A3B2E;   /* 진한 모카 — 헤더·제목 */
+  --brand-cocoa:   #7C6651;   /* 중간 브라운 — 보조 */
+  --brand-mustard: #E9C46A;   /* 머스타드 — 강조(어두운 배경 위) */
+  --brand-mustard-ink: #8E6410; /* 머스타드 진한색 — 링크/텍스트. 따뜻한 종이 위 AA(≥4.5) */
+  --brand-highlight: #FBE4AE; /* 형광펜 배경 */
+  --brand-paper:   #FBF8F3;   /* 살짝 따뜻한 본문 배경 */
+
+  --md-primary-fg-color:        var(--brand-mocha);
+  --md-primary-fg-color--light: var(--brand-cocoa);
+  --md-primary-fg-color--dark:  #3A2E23;
+  --md-accent-fg-color:         var(--brand-mustard-ink);
+  --md-typeset-a-color:         var(--brand-mustard-ink);
+
+  --md-text-font: "Pretendard";
+  --md-code-font: "Pretendard", ui-monospace, monospace;
+
+  --font-serif-ko: "Noto Serif KR", serif;
+  --hairline: rgba(74, 59, 46, 0.16);
+  --ink-soft: #6E6155;
+}
+
+/* 본문 배경 — 따뜻한 종이색(원본의 텍스처 이미지는 lecture 고유라 제거, 색만 유지) */
+[data-md-color-scheme="default"] .md-main {
+  background-color: var(--brand-paper);
+}
+
+/* ---------- 3. 한글 가독성 기본값 ---------- */
+.md-typeset {
+  line-height: 1.72;
+  letter-spacing: -0.003em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.md-typeset p { margin: 0.9em 0 1.1em; }
+
+/* 3-1. 읽는 본문만 세리프(나눔명조). UI 크롬·코드·표는 산세리프 유지 */
+.md-content .md-typeset p,
+.md-content .md-typeset li,
+.md-content .md-typeset blockquote {
+  font-family: var(--font-serif-ko);
+  font-weight: 500;
+  line-height: 1.8;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  text-rendering: optimizeLegibility;
+}
+[data-md-color-scheme="default"] .md-content .md-typeset p,
+[data-md-color-scheme="default"] .md-content .md-typeset li,
+[data-md-color-scheme="default"] .md-content .md-typeset blockquote {
+  color: #2A2118;
+}
+.md-content .md-typeset code,
+.md-content .md-typeset kbd {
+  font-family: var(--md-code-font);
+}
+
+/* ============================================================
+   4. 강조 보완책
+   ============================================================ */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  font-family: var(--font-serif-ko);
+}
+.md-typeset h1 {
+  color: var(--brand-mocha);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.md-typeset h2 {
+  color: var(--brand-mocha);
+  font-weight: 700;
+  margin-top: 2.5em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--hairline);
+}
+.md-typeset h3 {
+  color: var(--brand-mocha);
+  font-weight: 700;
+  margin-top: 2em;
+}
+
+.md-typeset strong {
+  font-weight: 700;
+  color: var(--brand-mocha);
+}
+
+.md-typeset mark {
+  background: var(--brand-highlight);
+  color: #4A3B2E;
+  padding: 0.05em 0.25em;
+  border-radius: 3px;
+  box-decoration-break: clone;
+}
+
+.md-typeset a {
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--brand-mustard);
+}
+
+/* 4-5. 리드 문단 — 각 페이지 첫 핵심 문장. 사용법: 문단 끝에 {.lead} */
+.md-typeset .lead,
+.lead {
+  font-family: var(--font-serif-ko);
+  font-style: italic;
+  font-size: 1.3em;
+  line-height: 1.6;
+  color: var(--brand-mocha);
+  font-weight: 400;
+  border-left: 4px solid var(--brand-mustard);
+  padding: 0.1em 0 0.1em 0.95em;
+  margin: 1.5em 0 1.75em;
+}
+
+/* 4-6. "꼭 기억" 한 줄 강조. 사용법: 줄 끝에 {.keypoint} */
+.md-typeset .keypoint,
+.keypoint {
+  display: block;
+  background: var(--brand-highlight);
+  border-radius: var(--md-typeset-table-border, 6px);
+  padding: 0.7em 1em;
+  font-weight: 600;
+  color: #4A3B2E;
+  margin: 1.2em 0;
+}
+.md-typeset .keypoint::before,
+.keypoint::before {
+  content: "★ ";
+  color: var(--brand-mustard-ink);
+}
+.md-typeset .keypoint.compact,
+.keypoint.compact {
+  font-size: 0.95em;
+  padding: 0.5em 0.9em;
+  margin: 1em 0 0.6em;
+}
+
+/* 4-8. 개념 맵 figure — 도식/스크린샷을 감싸는 패턴. 사용법:
+   <figure class="concept-map"> … <figcaption>…</figcaption> </figure> */
+.md-typeset .concept-map,
+.concept-map {
+  margin: 1.8em 0;
+  padding: 1.1em 1.2em 0.8em;
+  border: 1px solid rgba(124, 102, 81, 0.28);
+  border-top: 4px solid var(--brand-mustard);
+  border-radius: 10px;
+  background: var(--md-default-bg-color, #fff);
+  text-align: center;
+}
+.md-typeset .concept-map figcaption,
+.concept-map figcaption {
+  margin-top: 0.6em;
+  font-size: 0.88em;
+  color: var(--brand-cocoa);
+  text-align: center;
+}
+[data-md-color-scheme="slate"] .concept-map {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* 4-7. 콜아웃(admonition) — note류에 머스타드 톤 */
+.md-typeset .admonition-title { font-weight: 700; }
+.md-typeset .admonition.note,
+.md-typeset details.note {
+  border-color: var(--brand-mustard);
+}
+.md-typeset .note > .admonition-title,
+.md-typeset .note > summary {
+  background-color: rgba(233, 196, 106, 0.16);
+}
+
+/* ---------- 5. 다크 모드(slate) 보정 ---------- */
+[data-md-color-scheme="slate"] {
+  --brand-mustard-ink: #F0CE7D;
+  --md-accent-fg-color:  #F0CE7D;
+  --md-typeset-a-color:  #F0CE7D;
+  --hairline: rgba(234, 217, 194, 0.18);
+  --ink-soft: #B7AA9A;
+}
+[data-md-color-scheme="slate"] .md-typeset h1,
+[data-md-color-scheme="slate"] .md-typeset h2 { color: #EAD9C2; }
+[data-md-color-scheme="slate"] .md-typeset h3 { color: #D8C3AC; }
+[data-md-color-scheme="slate"] .md-typeset strong { color: #EAD9C2; }
+[data-md-color-scheme="slate"] .md-typeset mark {
+  background: #C9A24A; color: #2A2017;
+}
+[data-md-color-scheme="slate"] .md-typeset .lead { color: #EAD9C2; }
+[data-md-color-scheme="slate"] .md-typeset .keypoint {
+  background: rgba(233, 196, 106, 0.16); color: #EAD9C2;
+}
+
+/* ---------- 6. 홈 랜딩 — 표지 히어로 + 카드 그리드 (이미지 없이 그라데이션) ---------- */
+.home-hero {
+  min-height: 22rem;
+  width: min(64rem, calc(100vw - 2rem));
+  margin: 0.8rem 50% 2.2rem;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-align: left;
+  padding: 3.2rem 3.6rem;
+  background: linear-gradient(135deg, #3A2E23 0%, #4A3B2E 46%, #7C6651 100%);
+  box-shadow: 0 20px 54px rgba(74, 59, 46, 0.2);
+  color: #FBF8F3;
+  border-radius: 12px;
+}
+.home-hero .home-kicker {
+  margin: 0 0 0.65rem;
+  font-family: var(--md-text-font);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--brand-mustard);
+  letter-spacing: 0.08em;
+}
+[data-md-color-scheme="default"] .md-content .md-typeset .home-hero p.home-kicker {
+  color: var(--brand-mustard);
+}
+.md-typeset .home-hero h1 {
+  max-width: 14em;
+  margin: 0;
+  color: #FBF8F3;
+  font-size: 2.4rem;
+  line-height: 1.2;
+}
+.home-hero .home-sub {
+  max-width: 30rem;
+  color: rgba(251, 248, 243, 0.9);
+  font-size: 1.05rem;
+  margin: 0.7rem 0 0;
+}
+[data-md-color-scheme="default"] .md-content .md-typeset .home-hero p.home-sub {
+  color: rgba(251, 248, 243, 0.9);
+}
+.home-hero .home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.4rem 0 0;
+}
+.home-hero .home-actions p { display: contents; }
+.md-typeset .home-hero .md-button {
+  border-color: rgba(251, 248, 243, 0.78);
+  color: #FBF8F3;
+  background: rgba(42, 33, 24, 0.2);
+  backdrop-filter: blur(2px);
+}
+.md-typeset .home-hero .md-button--primary,
+.md-typeset .home-hero .md-button:hover {
+  border-color: var(--brand-mustard);
+  background: var(--brand-mustard);
+  color: #2A2118;
+}
+.lec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 1.6rem 0 2rem;
+}
+.md-typeset .lec-grid > p { display: contents; }
+.lec-card {
+  display: block;
+  border: 1px solid rgba(124, 102, 81, 0.28);
+  border-radius: 8px;
+  padding: 1rem 1.05rem 1.05rem;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 8px 22px rgba(74, 59, 46, 0.06);
+  text-decoration: none !important;
+  transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+.lec-card:hover {
+  border-color: var(--brand-mustard);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(74, 59, 46, 0.1);
+}
+.lec-card .lec-no {
+  display: block;
+  min-height: 1.3rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--brand-mustard-ink);
+}
+.lec-card .lec-title {
+  display: block;
+  margin-top: 0.3em;
+  font-weight: 600;
+  color: var(--brand-mocha);
+  line-height: 1.5;
+}
+.lec-card .lec-desc {
+  display: block;
+  margin-top: 0.7em;
+  font-family: var(--md-text-font);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+[data-md-color-scheme="slate"] .lec-card .lec-title { color: #EAD9C2; }
+[data-md-color-scheme="slate"] .lec-card {
+  background: rgba(255,255,255,0.03);
+  box-shadow: none;
+}
+[data-md-color-scheme="slate"] .lec-card .lec-desc { color: #B7AA9A; }
+
+@media screen and (max-width: 44.9375em) {
+  .home-hero {
+    min-height: 20rem;
+    width: calc(100vw - 1rem);
+    padding: 2.2rem 1.25rem;
+  }
+  .md-typeset .home-hero h1 { font-size: 2rem; }
+  .home-hero .home-sub { font-size: 1rem; }
+  .home-hero .home-actions { display: grid; grid-template-columns: 1fr; }
+  .md-typeset .home-hero .md-button { text-align: center; }
+}
+
+/* ============================================================
+   7. 마감 디테일
+   ============================================================ */
+
+/* 7-1. 용어 툴팁 — content.tooltips + abbr 정의 연결 */
+.md-typeset abbr[title] {
+  border-bottom: 1px dashed var(--brand-mustard-ink);
+  text-decoration: none;
+  cursor: help;
+  text-underline-offset: 0.2em;
+}
+[data-md-color-scheme="slate"] .md-typeset abbr[title] {
+  border-bottom-color: #F0CE7D;
+}
+.md-tooltip {
+  border-radius: 8px;
+  box-shadow: 0 4px 18px rgba(74, 59, 46, 0.18);
+}
+
+/* 7-2. 좌측 내비 — 섹션 라벨 또렷하게, 활성 항목 머스타드 */
+.md-nav__item--section > .md-nav__link {
+  font-weight: 700;
+  color: var(--brand-mocha);
+  letter-spacing: -0.01em;
+}
+[data-md-color-scheme="slate"] .md-nav__item--section > .md-nav__link {
+  color: #EAD9C2;
+}
+.md-nav__link--active {
+  color: var(--brand-mustard-ink) !important;
+  font-weight: 600;
+}
+.md-nav__item .md-nav__link:hover {
+  color: var(--brand-mustard-ink);
+}
+
+/* 7-3. 본문 가독 폭·리듬 */
+.md-typeset { font-size: 0.84rem; }
+@media screen and (min-width: 76.25em) {
+  .md-content__inner {
+    max-width: 40rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+  }
+  .md-grid { max-width: 60rem; }
+}
+
+/* 7-4. 이전/다음 링크 */
+.md-footer__inner {
+  border-top: 1px solid rgba(124, 102, 81, 0.2);
+}
+.md-footer__link { transition: opacity .15s; }
+.md-footer__link:hover { opacity: 0.85; }
+.md-footer__direction {
+  color: var(--brand-mustard);
+  font-weight: 600;
+}
+
+/* 7-5. 인라인 코드 — 머스타드 잉크 톤 */
+.md-typeset code {
+  background: rgba(233, 196, 106, 0.14);
+  color: var(--brand-mocha);
+  border-radius: 4px;
+  padding: 0.12em 0.4em;
+}
+[data-md-color-scheme="slate"] .md-typeset code {
+  background: rgba(233, 196, 106, 0.1);
+  color: #EAD9C2;
+}
+/* 코드블록(펜스) 안의 코드는 배경 상속 제외 — 복사버튼 코드가 얼룩지지 않게 */
+.md-typeset pre > code {
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+/* 7-6. 표 — 헤더 모카 톤, 줄무늬 */
+.md-typeset table:not([class]) th {
+  background: var(--brand-mocha);
+  color: #FBF8F3;
+  font-weight: 600;
+}
+.md-typeset table:not([class]) tr:nth-child(even) {
+  background: rgba(233, 196, 106, 0.06);
+}
+
+/* 7-7. 상단바 그림자 */
+.md-header {
+  box-shadow: 0 2px 10px rgba(74, 59, 46, 0.12);
+}
+
+/* ---------- 8. 구분선 — 잎 장식(❧) ---------- */
+.md-typeset hr {
+  border: none;
+  height: auto;
+  text-align: center;
+  margin: 2.6em 0;
+  background: none;
+}
+.md-typeset hr::before {
+  content: "❧";
+  display: inline-block;
+  color: var(--brand-mustard-ink);
+  font-size: 1.25rem;
+  line-height: 1;
+}
